@@ -1,0 +1,5 @@
+# 默认零额外依赖：直接使用 ComfyUI 内置环境（PyTorch / Pillow / numpy 等随 ComfyUI 提供）。
+#
+# 仅当使用「高精度轮廓 (BiRefNet-Lite)」选项时需要 onnxruntime（纯 CPU 推理，不占显存）。
+# 取消下面一行的注释后执行 pip install -r requirements.txt，或单独 pip install onnxruntime：
+# onnxruntime>=1.17

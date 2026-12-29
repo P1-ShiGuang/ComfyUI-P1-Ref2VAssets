@@ -1,0 +1,2580 @@
+{
+  "id": "6342c105-ccbd-4e4d-a9be-cae1465b87f0",
+  "revision": 0,
+  "last_node_id": 36,
+  "last_link_id": 47,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -706.8130715050235,
+        -1971.445392785497
+      ],
+      "size": [
+        430,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4,
+            5,
+            37
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen-image\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen-image\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -695.4322839146192,
+        -1822.6290095694144
+      ],
+      "size": [
+        430,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            6,
+            7,
+            38
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen-image\\qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen-image\\qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -695.4322839146192,
+        -1645.812626353332
+      ],
+      "size": [
+        430,
+        66
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8,
+            9,
+            39
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen-image\\qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen-image\\qwen_image_2.1_vae_bf16.safetensors"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 35,
+      "type": "P1_ProjectConfig",
+      "pos": [
+        -760.4322839146192,
+        -1353.1958319341463
+      ],
+      "size": [
+        560,
+        267.97979797979815
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_ProjectConfig",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "widget": {
+            "name": "project_name"
+          },
+          "link": null
+        },
+        {
+          "label": "style_preset",
+          "name": "style_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "style_preset"
+          },
+          "link": null
+        },
+        {
+          "label": "custom_style_anchor",
+          "name": "custom_style_anchor",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "custom_style_anchor"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "project_config",
+          "name": "project_config",
+          "type": "STRING",
+          "links": [
+            40,
+            41
+          ]
+        },
+        {
+          "label": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "label": "style_preset",
+          "name": "style_preset",
+          "type": "COMBO",
+          "links": [
+            42,
+            43
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MyShortDrama",
+        "写实电影感 (Cinematic Realism)",
+        ""
+      ],
+      "widgets_values_named": {
+        "project_name": "MyShortDrama",
+        "style_preset": "写实电影感 (Cinematic Realism)",
+        "custom_style_anchor": ""
+      }
+    },
+    {
+      "id": 29,
+      "type": "LoadImage",
+      "pos": [
+        318.79081226086987,
+        -1734.9549555714018
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "guhaiImageValue": "a86e8a9fb5430222e7fa8656622a1cb2.jpg"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "a86e8a9fb5430222e7fa8656622a1cb2.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "a86e8a9fb5430222e7fa8656622a1cb2.jpg",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 31,
+      "type": "LoadImage",
+      "pos": [
+        -40.349315815465495,
+        -1734.9549555714018
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "guhaiImageValue": "image_2026-11-19_18-21-59_00007.jpg"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "image_2026-11-19_18-21-59_00007.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "image_2026-11-19_18-21-59_00007.jpg",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4,
+      "type": "P1_AssetPromptHub",
+      "pos": [
+        723.4731717727827,
+        -1719.7024745756546
+      ],
+      "size": [
+        465,
+        868.5583103764907
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_AssetPromptHub",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "widget": {
+            "name": "project_name"
+          },
+          "link": null
+        },
+        {
+          "label": "asset_mode",
+          "name": "asset_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "asset_mode"
+          },
+          "link": null
+        },
+        {
+          "label": "style_preset",
+          "name": "style_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "style_preset"
+          },
+          "link": 42
+        },
+        {
+          "label": "subject_prompt",
+          "name": "subject_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "subject_prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "background_tone",
+          "name": "background_tone",
+          "type": "COMBO",
+          "widget": {
+            "name": "background_tone"
+          },
+          "link": null
+        },
+        {
+          "label": "ref_intent",
+          "name": "ref_intent",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_intent"
+          },
+          "link": null
+        },
+        {
+          "label": "custom_style_anchor",
+          "name": "custom_style_anchor",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "custom_style_anchor"
+          },
+          "link": null
+        },
+        {
+          "label": "negative_extra",
+          "name": "negative_extra",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "negative_extra"
+          },
+          "link": null
+        },
+        {
+          "label": "asset_name",
+          "name": "asset_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_name"
+          },
+          "link": null
+        },
+        {
+          "label": "project_config",
+          "name": "project_config",
+          "shape": 7,
+          "type": "STRING",
+          "link": 40
+        },
+        {
+          "label": "output_resolution",
+          "name": "output_resolution",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "output_resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "asset_spec_json",
+          "name": "asset_spec_json",
+          "type": "STRING",
+          "links": [
+            23
+          ]
+        },
+        {
+          "label": "negative_prompt",
+          "name": "negative_prompt",
+          "type": "STRING",
+          "links": [
+            24
+          ]
+        },
+        {
+          "label": "h3_ref_prompt",
+          "name": "h3_ref_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "label": "asset_mode",
+          "name": "asset_mode",
+          "type": "STRING",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MyShortDrama",
+        "角色资产卡",
+        "写实电影感 (Cinematic Realism)",
+        "25-year-old East Asian woman wearing a dark tailored trench coat, white knit sweater, dark trousers and black leather shoes",
+        "纯白无影底 (传统设定)",
+        "参考图·锁人锁衣",
+        "",
+        "",
+        "",
+        "1K (省显存/快速)"
+      ],
+      "widgets_values_named": {
+        "project_name": "MyShortDrama",
+        "asset_mode": "角色资产卡",
+        "style_preset": "写实电影感 (Cinematic Realism)",
+        "subject_prompt": "25-year-old East Asian woman wearing a dark tailored trench coat, white knit sweater, dark trousers and black leather shoes",
+        "background_tone": "纯白无影底 (传统设定)",
+        "ref_intent": "参考图·锁人锁衣",
+        "custom_style_anchor": "",
+        "negative_extra": "",
+        "asset_name": "",
+        "output_resolution": "1K (省显存/快速)"
+      }
+    },
+    {
+      "id": 5,
+      "type": "P1_AssetGenerator",
+      "pos": [
+        1200.5694239895915,
+        -1719.7024745756546
+      ],
+      "size": [
+        430,
+        868.5583103764907
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_AssetGenerator",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 37
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 38
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 39
+        },
+        {
+          "label": "asset_spec_json",
+          "name": "asset_spec_json",
+          "type": "STRING",
+          "link": 23
+        },
+        {
+          "label": "negative_prompt",
+          "name": "negative_prompt",
+          "type": "STRING",
+          "link": 24
+        },
+        {
+          "label": "ref_mode",
+          "name": "ref_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_mode"
+          },
+          "link": null
+        },
+        {
+          "label": "auto_model_params",
+          "name": "auto_model_params",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_model_params"
+          },
+          "link": null
+        },
+        {
+          "label": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "label": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "label": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "flux_guidance",
+          "name": "flux_guidance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "flux_guidance"
+          },
+          "link": null
+        },
+        {
+          "label": "global_seed",
+          "name": "global_seed",
+          "type": "INT",
+          "widget": {
+            "name": "global_seed"
+          },
+          "link": null
+        },
+        {
+          "label": "seed_slot_1",
+          "name": "seed_slot_1",
+          "type": "INT",
+          "widget": {
+            "name": "seed_slot_1"
+          },
+          "link": null
+        },
+        {
+          "label": "seed_slot_2",
+          "name": "seed_slot_2",
+          "type": "INT",
+          "widget": {
+            "name": "seed_slot_2"
+          },
+          "link": null
+        },
+        {
+          "label": "seed_slot_3",
+          "name": "seed_slot_3",
+          "type": "INT",
+          "widget": {
+            "name": "seed_slot_3"
+          },
+          "link": null
+        },
+        {
+          "label": "seed_slot_4",
+          "name": "seed_slot_4",
+          "type": "INT",
+          "widget": {
+            "name": "seed_slot_4"
+          },
+          "link": null
+        },
+        {
+          "label": "seed_slot_5",
+          "name": "seed_slot_5",
+          "type": "INT",
+          "widget": {
+            "name": "seed_slot_5"
+          },
+          "link": null
+        },
+        {
+          "label": "use_disk_cache",
+          "name": "use_disk_cache",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_disk_cache"
+          },
+          "link": null
+        },
+        {
+          "label": "save_to_output",
+          "name": "save_to_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_to_output"
+          },
+          "link": null
+        },
+        {
+          "label": "external_ref_image",
+          "name": "external_ref_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "label": "outfit_ref_image",
+          "name": "outfit_ref_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "label": "upsampler_clip",
+          "name": "upsampler_clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "slot_1",
+          "name": "slot_1",
+          "type": "IMAGE",
+          "links": [
+            29
+          ]
+        },
+        {
+          "label": "slot_2",
+          "name": "slot_2",
+          "type": "IMAGE",
+          "links": [
+            30
+          ]
+        },
+        {
+          "label": "slot_3",
+          "name": "slot_3",
+          "type": "IMAGE",
+          "links": [
+            31
+          ]
+        },
+        {
+          "label": "slot_4",
+          "name": "slot_4",
+          "type": "IMAGE",
+          "links": [
+            32
+          ]
+        },
+        {
+          "label": "slot_5",
+          "name": "slot_5",
+          "type": "IMAGE",
+          "links": [
+            33
+          ]
+        },
+        {
+          "label": "manifest_json",
+          "name": "manifest_json",
+          "type": "STRING",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_2_1_turbo",
+        true,
+        8,
+        1,
+        "euler",
+        "simple",
+        3.5,
+        100,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        true,
+        true
+      ],
+      "widgets_values_named": {
+        "ref_mode": "qwen_image_2_1_turbo",
+        "auto_model_params": true,
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "flux_guidance": 3.5,
+        "global_seed": 100,
+        "seed_slot_1": -1,
+        "seed_slot_2": -1,
+        "seed_slot_3": -1,
+        "seed_slot_4": -1,
+        "seed_slot_5": -1,
+        "use_disk_cache": true,
+        "save_to_output": true
+      }
+    },
+    {
+      "id": 6,
+      "type": "P1_CharacterCardComposer",
+      "pos": [
+        1642.6656762064003,
+        -1719.7024745756546
+      ],
+      "size": [
+        465,
+        868.5583103764907
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_CharacterCardComposer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "face_closeup",
+          "name": "face_closeup",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "label": "fullbody_front",
+          "name": "fullbody_front",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "label": "fullbody_side",
+          "name": "fullbody_side",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "label": "fullbody_back",
+          "name": "fullbody_back",
+          "type": "IMAGE",
+          "link": 32
+        },
+        {
+          "label": "face_3q",
+          "name": "face_3q",
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "label": "layout",
+          "name": "layout",
+          "type": "COMBO",
+          "widget": {
+            "name": "layout"
+          },
+          "link": null
+        },
+        {
+          "label": "canvas_bg",
+          "name": "canvas_bg",
+          "type": "COMBO",
+          "widget": {
+            "name": "canvas_bg"
+          },
+          "link": null
+        },
+        {
+          "label": "flatten_bg",
+          "name": "flatten_bg",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "flatten_bg"
+          },
+          "link": null
+        },
+        {
+          "label": "bg_tolerance",
+          "name": "bg_tolerance",
+          "type": "INT",
+          "widget": {
+            "name": "bg_tolerance"
+          },
+          "link": null
+        },
+        {
+          "label": "headless_crop_ratio",
+          "name": "headless_crop_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "headless_crop_ratio"
+          },
+          "link": null
+        },
+        {
+          "label": "neck_offset",
+          "name": "neck_offset",
+          "type": "FLOAT",
+          "widget": {
+            "name": "neck_offset"
+          },
+          "link": null
+        },
+        {
+          "label": "add_subtle_labels",
+          "name": "add_subtle_labels",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "add_subtle_labels"
+          },
+          "link": null
+        },
+        {
+          "label": "asset_mode",
+          "name": "asset_mode",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_mode"
+          },
+          "link": 34
+        },
+        {
+          "label": "mask_face",
+          "name": "mask_face",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "label": "mask_front",
+          "name": "mask_front",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "label": "mask_side",
+          "name": "mask_side",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "label": "mask_back",
+          "name": "mask_back",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "label": "mask_3q",
+          "name": "mask_3q",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "label": "save_to_output",
+          "name": "save_to_output",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_to_output"
+          },
+          "link": null
+        },
+        {
+          "label": "manifest_json",
+          "name": "manifest_json",
+          "shape": 7,
+          "type": "STRING",
+          "link": 44
+        },
+        {
+          "label": "output_resolution",
+          "name": "output_resolution",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "output_resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "character_card",
+          "name": "character_card",
+          "type": "IMAGE",
+          "links": [
+            47
+          ]
+        },
+        {
+          "label": "layout_notes",
+          "name": "layout_notes",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "自动（跟随总控）",
+        "纯白无缝 (商业设定图推荐)",
+        true,
+        28,
+        0.14,
+        0,
+        false,
+        "",
+        true,
+        "自动（跟随上游）",
+        "纯白快速 (零依赖默认)"
+      ],
+      "widgets_values_named": {
+        "layout": "自动（跟随总控）",
+        "canvas_bg": "纯白无缝 (商业设定图推荐)",
+        "flatten_bg": true,
+        "bg_tolerance": 28,
+        "headless_crop_ratio": 0.14,
+        "neck_offset": 0,
+        "add_subtle_labels": false,
+        "asset_mode": "",
+        "save_to_output": true,
+        "output_resolution": "自动（跟随上游）",
+        "subject_detect": "纯白快速 (零依赖默认)"
+      }
+    },
+    {
+      "id": 7,
+      "type": "PreviewImage",
+      "pos": [
+        2251.8845651308266,
+        -1522.851523959779
+      ],
+      "size": [
+        430,
+        430
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "type": "MarkdownNote",
+      "pos": [
+        -18.156415679414167,
+        -1230.870745623578
+      ],
+      "size": [
+        636.8442277974465,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## P1_角色/表情/道具/生物资产工作流 · V1.0\n\n> 总控：#35 P1_ProjectConfig 统一项目名/画风；模型：#1 UNETLoader / #2 CLIPLoader / #3 VAELoader（默认 Qwen-Image 2.1 Turbo，8 步 / CFG 1 / euler / simple）。\n\n### 一条龙\n#35 → #4 P1_AssetPromptHub → #5 P1_AssetGenerator → #6 P1_CharacterCardComposer → #7 PreviewImage\n- 参考图：#31 LoadImage = 人物/道具/生物主参考；#29 LoadImage = 服装参考（默认 Ctrl+B 旁路，需要时启用）\n- #4 输入：`asset_mode`（角色资产卡 / 表情设定卡 / 道具设定 / 生物/怪兽/机甲设定）、`subject_prompt`、`background_tone`（纯白无影底）、`ref_intent`、可选 `asset_name`、`output_resolution`\n- #5：`ref_mode` 三选一：`qwen_image_2_1_turbo`（默认）/ `qwen_image_2_1` / `h3_image`；`auto_model_params=True` 自动套官方参数；`use_disk_cache=True`；`global_seed` 默认 100，槽位种子 -1 跟随\n- #6：`layout` 默认「自动（跟随总控）」；`canvas_bg` 固定「纯白无缝 (商业设定图推荐)」；`flatten_bg=True`、`bg_tolerance=28`；`add_subtle_labels=False`；`save_to_output=True`\n- #6：`subject_detect` 默认「纯白快速 (零依赖默认)」；白衣/浅色/阴影明显时可切「高精度轮廓 (BiRefNet-Lite · 专治白衣/阴影)」（需要 onnxruntime；首次自动下载约 94MB 轻量模型；断网/未安装会自动回退纯白快速，不中断工作流）\n- 输出：单图与成品卡写到 `ComfyUI/output/P1_Assets/<项目名>/<模式>/`，缓存位于同目录 `_cache/`\n\n### 四种模式\n- 角色资产卡（默认版式1，可手动选版式1–5，冲突会自动提示）：参考图提示词内置 Q版/二次元比例守卫，锁原头身比与画风\n- 表情设定卡（自动强制版式6，5 张表情图）\n- 道具设定（自动强制版式7，4 张道具视图）\n- 生物/怪兽/机甲设定（自动强制版式4：双大脸+三视图；`ref_intent` 仅支持「纯文生开局」与「参考图·锁人锁衣」）\n#6 单独使用（未接 #35/#4）时尊重手选 layout；接入后按 `asset_mode` 自动联动。\n\n### 常用提示\n- 纯白无影底是唯一默认背景，适合直接出商业设定图/训练素材。\n- 参考图节点未使用时可以先旁路，避免找不到文件；主参考 #31 上传后才运行。\n- 缓存与输出目录跟随项目名；换项目/换模型建议同时换项目名，避免覆盖旧结果。\n- 宽袖汉服/蓬蓬裙等宽体型会自动 Flex 等高排布；极端超宽时左侧大脸自动让位，不裁切衣物。\n"
+      ],
+      "widgets_values_named": {
+        "text": "## P1_角色/表情/道具/生物资产工作流 · V1.0\n\n> 总控：#35 P1_ProjectConfig 统一项目名/画风；模型：#1 UNETLoader / #2 CLIPLoader / #3 VAELoader（默认 Qwen-Image 2.1 Turbo，8 步 / CFG 1 / euler / simple）。\n\n### 一条龙\n#35 → #4 P1_AssetPromptHub → #5 P1_AssetGenerator → #6 P1_CharacterCardComposer → #7 PreviewImage\n- 参考图：#31 LoadImage = 人物/道具/生物主参考；#29 LoadImage = 服装参考（默认 Ctrl+B 旁路，需要时启用）\n- #4 输入：`asset_mode`（角色资产卡 / 表情设定卡 / 道具设定 / 生物/怪兽/机甲设定）、`subject_prompt`、`background_tone`（纯白无影底）、`ref_intent`、可选 `asset_name`、`output_resolution`\n- #5：`ref_mode` 三选一：`qwen_image_2_1_turbo`（默认）/ `qwen_image_2_1` / `h3_image`；`auto_model_params=True` 自动套官方参数；`use_disk_cache=True`；`global_seed` 默认 100，槽位种子 -1 跟随\n- #6：`layout` 默认「自动（跟随总控）」；`canvas_bg` 固定「纯白无缝 (商业设定图推荐)」；`flatten_bg=True`、`bg_tolerance=28`；`add_subtle_labels=False`；`save_to_output=True`\n- #6：`subject_detect` 默认「纯白快速 (零依赖默认)」；白衣/浅色/阴影明显时可切「高精度轮廓 (BiRefNet-Lite · 专治白衣/阴影)」（需要 onnxruntime；首次自动下载约 94MB 轻量模型；断网/未安装会自动回退纯白快速，不中断工作流）\n- 输出：单图与成品卡写到 `ComfyUI/output/P1_Assets/<项目名>/<模式>/`，缓存位于同目录 `_cache/`\n\n### 四种模式\n- 角色资产卡（默认版式1，可手动选版式1–5，冲突会自动提示）：参考图提示词内置 Q版/二次元比例守卫，锁原头身比与画风\n- 表情设定卡（自动强制版式6，5 张表情图）\n- 道具设定（自动强制版式7，4 张道具视图）\n- 生物/怪兽/机甲设定（自动强制版式4：双大脸+三视图；`ref_intent` 仅支持「纯文生开局」与「参考图·锁人锁衣」）\n#6 单独使用（未接 #35/#4）时尊重手选 layout；接入后按 `asset_mode` 自动联动。\n\n### 常用提示\n- 纯白无影底是唯一默认背景，适合直接出商业设定图/训练素材。\n- 参考图节点未使用时可以先旁路，避免找不到文件；主参考 #31 上传后才运行。\n- 缓存与输出目录跟随项目名；换项目/换模型建议同时换项目名，避免覆盖旧结果。\n- 宽袖汉服/蓬蓬裙等宽体型会自动 Flex 等高排布；极端超宽时左侧大脸自动让位，不裁切衣物。\n"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "LoadImage",
+      "pos": [
+        28.48563307646336,
+        -161.73893394707125
+      ],
+      "size": [
+        280,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "guhaiImageValue": "009_S09_老城区小巷口_现代都市场景_2K.png"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "009_S09_老城区小巷口_现代都市场景_2K.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "009_S09_老城区小巷口_现代都市场景_2K.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 14,
+      "type": "LoadImage",
+      "pos": [
+        384.3760170059155,
+        -161.73893394707125
+      ],
+      "size": [
+        280,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "guhaiImageValue": "dc8245b8aa992c25c62007de84b56f25.png"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "dc8245b8aa992c25c62007de84b56f25.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "dc8245b8aa992c25c62007de84b56f25.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 15,
+      "type": "LoadImage",
+      "pos": [
+        28.48563307646336,
+        242.77162482002785
+      ],
+      "size": [
+        280,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "guhaiImageValue": "dc8245b8aa992c25c62007de84b56f25.png"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "dc8245b8aa992c25c62007de84b56f25.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "dc8245b8aa992c25c62007de84b56f25.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 16,
+      "type": "LoadImage",
+      "pos": [
+        384.3760170059155,
+        242.77162482002785
+      ],
+      "size": [
+        280,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 4,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "guhaiImageValue": "dc8245b8aa992c25c62007de84b56f25.png"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "label": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "dc8245b8aa992c25c62007de84b56f25.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "dc8245b8aa992c25c62007de84b56f25.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 25,
+      "type": "P1_360ScenePromptHub",
+      "pos": [
+        782.1265766067409,
+        -203.38444444443587
+      ],
+      "size": [
+        517.9377271105975,
+        1047.7159409131218
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_360ScenePromptHub",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "widget": {
+            "name": "project_name"
+          },
+          "link": null
+        },
+        {
+          "label": "reference_mode",
+          "name": "reference_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "reference_mode"
+          },
+          "link": null
+        },
+        {
+          "label": "style_preset",
+          "name": "style_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "style_preset"
+          },
+          "link": 43
+        },
+        {
+          "label": "scene_prompt",
+          "name": "scene_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "scene_prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "asset_name",
+          "name": "asset_name",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_name"
+          },
+          "link": null
+        },
+        {
+          "label": "custom_style_anchor",
+          "name": "custom_style_anchor",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "custom_style_anchor"
+          },
+          "link": null
+        },
+        {
+          "label": "project_config",
+          "name": "project_config",
+          "shape": 7,
+          "type": "STRING",
+          "link": 41
+        },
+        {
+          "label": "pano_resolution",
+          "name": "pano_resolution",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "pano_resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "scene_spec_json",
+          "name": "scene_spec_json",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        },
+        {
+          "label": "seed_prompt",
+          "name": "seed_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "label": "pano_prompt",
+          "name": "pano_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "label": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "label": "asset_name",
+          "name": "asset_name",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MyShortDrama",
+        "有外部参考 1-4 张",
+        "继承项目画风 (读 project_style.json)",
+        "A quiet old East Asian residential lane and courtyard passage, with a broad grey stone-paved foreground opening into a narrow alley that recedes toward weathered low-rise buildings and faint distant hills. Two recessed entrance bays flank the foreground with light grey concrete portico surrounds, stone steps, closed dark forest-green paneled metal doors, and weathered dark green metal awnings on triangular brackets. The walls are aged off-white and cool grey plaster with damp streaks, subtle peeling and darker grey concrete dado bases; exposed conduits, a pale grey electrical meter box, a grey metal distribution cabinet, small high-set dark windows, and stacked outdoor air-conditioning units with pipes run along the walls. Rectangular stone planters with dense low green shrubs and mature tree trunks frame both sides, leafy branches overhanging above and casting dappled shadows. Large rectangular grey stone pavers with visible joints, dust and a few fallen leaves cover the ground; overhead is the open pale hazy blue-white sky framed by tree canopies and building eaves. Soft hazy daytime sunlight, cool desaturated grey-green palette, natural weathered materials, quiet lived-in but unoccupied atmosphere with traces of use, empty, no people, no vehicles, no signage, no furniture.",
+        "",
+        "",
+        "2048x1024 (省显存推荐)"
+      ],
+      "widgets_values_named": {
+        "project_name": "MyShortDrama",
+        "reference_mode": "有外部参考 1-4 张",
+        "style_preset": "继承项目画风 (读 project_style.json)",
+        "scene_prompt": "A quiet old East Asian residential lane and courtyard passage, with a broad grey stone-paved foreground opening into a narrow alley that recedes toward weathered low-rise buildings and faint distant hills. Two recessed entrance bays flank the foreground with light grey concrete portico surrounds, stone steps, closed dark forest-green paneled metal doors, and weathered dark green metal awnings on triangular brackets. The walls are aged off-white and cool grey plaster with damp streaks, subtle peeling and darker grey concrete dado bases; exposed conduits, a pale grey electrical meter box, a grey metal distribution cabinet, small high-set dark windows, and stacked outdoor air-conditioning units with pipes run along the walls. Rectangular stone planters with dense low green shrubs and mature tree trunks frame both sides, leafy branches overhanging above and casting dappled shadows. Large rectangular grey stone pavers with visible joints, dust and a few fallen leaves cover the ground; overhead is the open pale hazy blue-white sky framed by tree canopies and building eaves. Soft hazy daytime sunlight, cool desaturated grey-green palette, natural weathered materials, quiet lived-in but unoccupied atmosphere with traces of use, empty, no people, no vehicles, no signage, no furniture.",
+        "asset_name": "",
+        "custom_style_anchor": "",
+        "pano_resolution": "2048x1024 (省显存推荐)"
+      }
+    },
+    {
+      "id": 27,
+      "type": "P1_360SceneGenerator",
+      "pos": [
+        1340.7166522832504,
+        -203.38444444443587
+      ],
+      "size": [
+        560,
+        1047.7159409131218
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_360SceneGenerator",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "scene_spec_json",
+          "name": "scene_spec_json",
+          "type": "STRING",
+          "link": 1
+        },
+        {
+          "label": "pano_model",
+          "name": "pano_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "pano_model"
+          },
+          "link": null
+        },
+        {
+          "label": "auto_model_params",
+          "name": "auto_model_params",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_model_params"
+          },
+          "link": null
+        },
+        {
+          "label": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "label": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "label": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "seed_value",
+          "name": "seed_value",
+          "type": "INT",
+          "widget": {
+            "name": "seed_value"
+          },
+          "link": null
+        },
+        {
+          "label": "model",
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 8
+        },
+        {
+          "label": "ref_image_1",
+          "name": "ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "label": "ref_image_2",
+          "name": "ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "label": "ref_image_3",
+          "name": "ref_image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "label": "ref_image_4",
+          "name": "ref_image_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "label": "tiled_vae_decode",
+          "name": "tiled_vae_decode",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "tiled_vae_decode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "panorama_image",
+          "name": "panorama_image",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "label": "generation_info",
+          "name": "generation_info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_2_1_turbo",
+        true,
+        8,
+        1,
+        "euler",
+        "simple",
+        123456789,
+        true
+      ],
+      "widgets_values_named": {
+        "pano_model": "qwen_image_2_1_turbo",
+        "auto_model_params": true,
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "seed_value": 123456789,
+        "tiled_vae_decode": true
+      }
+    },
+    {
+      "id": 32,
+      "type": "P1_ScenePanoramaSlicer",
+      "pos": [
+        1941.3690008491626,
+        -203.38444444443587
+      ],
+      "size": [
+        669.3978888336337,
+        1072.3596239575058
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "P1_ScenePanoramaSlicer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "panorama_image",
+          "name": "panorama_image",
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "label": "project_name",
+          "name": "project_name",
+          "type": "STRING",
+          "widget": {
+            "name": "project_name"
+          },
+          "link": null
+        },
+        {
+          "label": "camera_preset",
+          "name": "camera_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "camera_preset"
+          },
+          "link": null
+        },
+        {
+          "label": "base_yaw",
+          "name": "base_yaw",
+          "type": "FLOAT",
+          "widget": {
+            "name": "base_yaw"
+          },
+          "link": null
+        },
+        {
+          "label": "pitch_offset",
+          "name": "pitch_offset",
+          "type": "FLOAT",
+          "widget": {
+            "name": "pitch_offset"
+          },
+          "link": null
+        },
+        {
+          "label": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "label": "add_subtle_labels",
+          "name": "add_subtle_labels",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "add_subtle_labels"
+          },
+          "link": null
+        },
+        {
+          "label": "save_to_output",
+          "name": "save_to_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_to_output"
+          },
+          "link": null
+        },
+        {
+          "label": "custom_angles",
+          "name": "custom_angles",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "custom_angles"
+          },
+          "link": null
+        },
+        {
+          "label": "model",
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "label": "clip",
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 9
+        },
+        {
+          "label": "ref_mode",
+          "name": "ref_mode",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_mode"
+          },
+          "link": null
+        },
+        {
+          "label": "refine_denoise",
+          "name": "refine_denoise",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "refine_denoise"
+          },
+          "link": null
+        },
+        {
+          "label": "refine_steps",
+          "name": "refine_steps",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "refine_steps"
+          },
+          "link": null
+        },
+        {
+          "label": "refine_seed",
+          "name": "refine_seed",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "refine_seed"
+          },
+          "link": null
+        },
+        {
+          "label": "refine_prompt",
+          "name": "refine_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "refine_prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "project_name_override",
+          "name": "project_name_override",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "project_name_override"
+          },
+          "link": 2
+        },
+        {
+          "label": "asset_name_override",
+          "name": "asset_name_override",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "asset_name_override"
+          },
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "label": "view_1",
+          "name": "view_1",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "label": "view_2",
+          "name": "view_2",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "label": "view_3",
+          "name": "view_3",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "label": "view_4",
+          "name": "view_4",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "label": "scene_card",
+          "name": "scene_card",
+          "type": "IMAGE",
+          "links": [
+            45
+          ]
+        },
+        {
+          "label": "h3_ref_prompt",
+          "name": "h3_ref_prompt",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "label": "manifest_json",
+          "name": "manifest_json",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "MyShortDrama",
+        "自定义4视角 (读 custom_angles)",
+        0,
+        0,
+        "16:9 横屏 (1280×720)",
+        false,
+        true,
+        "59.9,-2.8,82.8 | 1.7,2,62 | 170.4,9.1,75 | -169.5,-5.7,125.9",
+        "qwen_image_2_1",
+        0,
+        8,
+        100,
+        "high resolution cinematic empty location film plate, crisp natural textures, authentic architectural details and lighting, zero people, no humans, no text, no watermark",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "project_name": "MyShortDrama",
+        "camera_preset": "自定义4视角 (读 custom_angles)",
+        "base_yaw": 0,
+        "pitch_offset": 0,
+        "aspect_ratio": "16:9 横屏 (1280×720)",
+        "add_subtle_labels": false,
+        "save_to_output": true,
+        "custom_angles": "59.9,-2.8,82.8 | 1.7,2,62 | 170.4,9.1,75 | -169.5,-5.7,125.9",
+        "ref_mode": "qwen_image_2_1",
+        "refine_denoise": 0,
+        "refine_steps": 8,
+        "refine_seed": 100,
+        "refine_prompt": "high resolution cinematic empty location film plate, crisp natural textures, authentic architectural details and lighting, zero people, no humans, no text, no watermark",
+        "project_name_override": "",
+        "asset_name_override": "",
+        "p1_360_viewer": ""
+      }
+    },
+    {
+      "id": 33,
+      "type": "PreviewImage",
+      "pos": [
+        2690.1579585183663,
+        -52.46954102184813
+      ],
+      "size": [
+        802.2050778945732,
+        852.4058769513242
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        3567.0655531638577,
+        -283.3844444444358
+      ],
+      "size": [
+        522.0658880313367,
+        1186.1111111111113
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## P1_360° 全景空镜工作流 · V1.0\n\n> 总控：#35 P1_ProjectConfig 统一项目名/画风；模型：#1 UNETLoader / #2 CLIPLoader / #3 VAELoader（默认 Qwen-Image 2.1 Turbo，8 步 / CFG 1 / euler / simple）。\n\n### 一条龙\n#35 → #25 P1_360ScenePromptHub → #27 P1_360SceneGenerator → #32 P1_ScenePanoramaSlicer → #33 PreviewImage\n- 参考图：#13 LoadImage = 主参考图 1（必接）；#14/#15/#16 LoadImage = 参考图 2/3/4（默认 Ctrl+B 旁路，按需启用，最多 4 张，不跳号）\n- #25：`reference_mode` 选「有外部参考 1-4 张」或「无外部参考（文字→自参考）」；`scene_prompt` 只写英文画面内容（陈设/材质/光线），不要写 360/equirectangular/seamless/分辨率；`pano_resolution` 默认 `2048x1024 (省显存推荐)`\n- #27：`pano_model` 与角色线 #5 的 `ref_mode` 保持一致（默认 qwen_image_2_1_turbo）；`auto_model_params=True` 自动 8/40/6 步；`seed_value` 默认 123456789\n- #32：`camera_preset` 默认「自定义4视角 (读 custom_angles)」；`refine_denoise=0`（纯数学零等待；要精修可设 0.25–0.32，仅 Qwen 生效）；`save_to_output=True`\n- 输出：`output/P1_Assets/<项目名>/scene_pack/` 下生成全景母版、4 个视角图与 `scene_card.png`；#27 输出 `generation_info`，#32 输出 `view_1..view_4 / scene_card / h3_ref_prompt / manifest_json`\n\n### 参考模式\n- 有外部参考：上传 #13（及需要的 #14–#16），直接以参考图扩展 360° 全景\n- 无外部参考：不接 #13–#16，先用 #25 的 scene_prompt 生成可展开 seed，再生成 360° 全景（seed 保存到 `output/P1_Assets/<项目名>/seed/seed_reference.png`）\n- `reference_mode` 在 #25 下拉切换即可；启用 #14/#15/#16 后请按顺序填满 2–4\n\n### 模型切换\n- Qwen Turbo（默认）：qwen_image_2_1_turbo，8 步\n- Qwen Base：qwen_image_2_1，40 步\n- H3-Image：h3_image，6 步；#2 CLIPLoader 的 type 必须改为 minimax，三件套换 H3 权重\n- 切模型时同步核对 #1/#2/#3、#5.ref_mode 与 #27.pano_model；#32 精修仅在 Qwen 模式下工作\n"
+      ],
+      "widgets_values_named": {
+        "text": "## P1_360° 全景空镜工作流 · V1.0\n\n> 总控：#35 P1_ProjectConfig 统一项目名/画风；模型：#1 UNETLoader / #2 CLIPLoader / #3 VAELoader（默认 Qwen-Image 2.1 Turbo，8 步 / CFG 1 / euler / simple）。\n\n### 一条龙\n#35 → #25 P1_360ScenePromptHub → #27 P1_360SceneGenerator → #32 P1_ScenePanoramaSlicer → #33 PreviewImage\n- 参考图：#13 LoadImage = 主参考图 1（必接）；#14/#15/#16 LoadImage = 参考图 2/3/4（默认 Ctrl+B 旁路，按需启用，最多 4 张，不跳号）\n- #25：`reference_mode` 选「有外部参考 1-4 张」或「无外部参考（文字→自参考）」；`scene_prompt` 只写英文画面内容（陈设/材质/光线），不要写 360/equirectangular/seamless/分辨率；`pano_resolution` 默认 `2048x1024 (省显存推荐)`\n- #27：`pano_model` 与角色线 #5 的 `ref_mode` 保持一致（默认 qwen_image_2_1_turbo）；`auto_model_params=True` 自动 8/40/6 步；`seed_value` 默认 123456789\n- #32：`camera_preset` 默认「自定义4视角 (读 custom_angles)」；`refine_denoise=0`（纯数学零等待；要精修可设 0.25–0.32，仅 Qwen 生效）；`save_to_output=True`\n- 输出：`output/P1_Assets/<项目名>/scene_pack/` 下生成全景母版、4 个视角图与 `scene_card.png`；#27 输出 `generation_info`，#32 输出 `view_1..view_4 / scene_card / h3_ref_prompt / manifest_json`\n\n### 参考模式\n- 有外部参考：上传 #13（及需要的 #14–#16），直接以参考图扩展 360° 全景\n- 无外部参考：不接 #13–#16，先用 #25 的 scene_prompt 生成可展开 seed，再生成 360° 全景（seed 保存到 `output/P1_Assets/<项目名>/seed/seed_reference.png`）\n- `reference_mode` 在 #25 下拉切换即可；启用 #14/#15/#16 后请按顺序填满 2–4\n\n### 模型切换\n- Qwen Turbo（默认）：qwen_image_2_1_turbo，8 步\n- Qwen Base：qwen_image_2_1，40 步\n- H3-Image：h3_image，6 步；#2 CLIPLoader 的 type 必须改为 minimax，三件套换 H3 权重\n- 切模型时同步核对 #1/#2/#3、#5.ref_mode 与 #27.pano_model；#32 精修仅在 Qwen 模式下工作\n"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 21,
+      "type": "MarkdownNote",
+      "pos": [
+        1.4875029277172587,
+        699.7355331095691
+      ],
+      "size": [
+        696.9386822632041,
+        202.99113355710642
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## #25 P1_360ScenePromptHub · scene_prompt 怎么写\n\n只写一段英文“画面内容”，不要写指令词、分辨率或构图模板。\n\n**公式**：空间/场景 + 建筑结构与材质颜色 + 家具陈设器物 + 地面/墙面/天花 + 光线/天气/氛围 + empty, no people\n\n**不要写**：360 / equirectangular / seamless / 2:1 / 2880x1440 / four views / grid / collage；也不用写“先生成 seed / 居中对称广角 / 接缝扩展”，节点会自动套用。\n\n**两种模式都要填**：\n- 有外部参考：描述与 #13 参考图的材质、结构、色调保持一致\n- 无外部参考（自参考）：按目标场景自由描述\n\n**例 1（中式厅堂）**\na traditional Chinese palace hall interior with dark carved wooden beams, red lacquered columns, painted folding screens, hanging warm lanterns, long console tables, gray stone paving, and bright courtyard daylight mixed with warm lantern light, empty, no people\n\n**例 2（现代会议室）**\nan empty modern office meeting room with a long dark walnut conference table, black leather chairs, floor-to-ceiling glass windows, white ceiling panels with recessed lights, gray carpet tiles, and soft daylight with a hint of blue evening sky outside, empty, no people\n\n**例 3（老街外景）**\nan empty old Shanghai street at dusk with brick shophouses, hanging shop signboards, stone-paved sidewalk, wooden utility poles and overhead wires, warm street lamps just turning on, wet pavement reflections, and a soft pink-blue evening sky, empty, no people\n"
+      ],
+      "widgets_values_named": {
+        "text": "## #25 P1_360ScenePromptHub · scene_prompt 怎么写\n\n只写一段英文“画面内容”，不要写指令词、分辨率或构图模板。\n\n**公式**：空间/场景 + 建筑结构与材质颜色 + 家具陈设器物 + 地面/墙面/天花 + 光线/天气/氛围 + empty, no people\n\n**不要写**：360 / equirectangular / seamless / 2:1 / 2880x1440 / four views / grid / collage；也不用写“先生成 seed / 居中对称广角 / 接缝扩展”，节点会自动套用。\n\n**两种模式都要填**：\n- 有外部参考：描述与 #13 参考图的材质、结构、色调保持一致\n- 无外部参考（自参考）：按目标场景自由描述\n\n**例 1（中式厅堂）**\na traditional Chinese palace hall interior with dark carved wooden beams, red lacquered columns, painted folding screens, hanging warm lanterns, long console tables, gray stone paving, and bright courtyard daylight mixed with warm lantern light, empty, no people\n\n**例 2（现代会议室）**\nan empty modern office meeting room with a long dark walnut conference table, black leather chairs, floor-to-ceiling glass windows, white ceiling panels with recessed lights, gray carpet tiles, and soft daylight with a hint of blue evening sky outside, empty, no people\n\n**例 3（老街外景）**\nan empty old Shanghai street at dusk with brick shophouses, hanging shop signboards, stone-paved sidewalk, wooden utility poles and overhead wires, warm street lamps just turning on, wet pavement reflections, and a soft pink-blue evening sky, empty, no people\n"
+      },
+      "color": "#234",
+      "bgcolor": "#345"
+    },
+    {
+      "id": 36,
+      "type": "MarkdownNote",
+      "pos": [
+        -760.4322839146192,
+        -1013.745536218865
+      ],
+      "size": [
+        560,
+        491.9191919191919
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## ★ 剧组总控：#35 P1_ProjectConfig\n\n**换剧 / 换项目名 / 换画风：只改 #35 P1_ProjectConfig 这一处**（project_name / style_preset / custom_style_anchor），人物线与场景线共用。\n\n### 模型加载\n- #1 UNETLoader / #2 CLIPLoader（type 与模型匹配）/ #3 VAELoader 是两条分支共用的唯一一组加载器。\n- 默认 Qwen-Image 2.1 Turbo 三件套（#1 turbo UNET、#2 type=qwen_image、#3 对应 VAE）。\n- 切换模型时，务必同步检查 #1/#2/#3 与 #5.ref_mode、#27.pano_model：\n  - Qwen Turbo：#5/#27 选 qwen_image_2_1_turbo，8 步\n  - Qwen Base：#5/#27 选 qwen_image_2_1，40 步\n  - H3-Image：#5/#27 选 h3_image，6 步，且 #2 CLIPLoader 的 type 改为 minimax，三件套换成 H3 对应权重\n\n### 工作流结构（真实画布编号）\n- 角色/表情/道具/生物线：#31（人物/道具/生物主参考，必接）与 #29（服装参考，默认 Ctrl+B 旁路）→ #4 P1_AssetPromptHub → #5 P1_AssetGenerator → #6 P1_CharacterCardComposer → #7 PreviewImage\n- 360° 场景线：#13（主参考，必接）与 #14/#15/#16（参考 2–4，默认 Ctrl+B 旁路）→ #25 P1_360ScenePromptHub → #27 P1_360SceneGenerator → #32 P1_ScenePanoramaSlicer → #33 PreviewImage\n\n### 单分支开关（推荐静音输出节点，Ctrl+M 一次剪掉整条上游）\n- 只生角色/表情/道具：选中场景输出 #33 按 **Ctrl+M** 静音\n- 只生 360° 场景：选中角色输出 #7 按 **Ctrl+M** 静音\n- 两条全开：一次 Run，项目名与画风自动同步\n- 可选参考图 #29、#14、#15、#16 默认已旁路（Ctrl+B 可启用）；主参考 #31、#13 需要上传图片\n- 画风由 #35 直连 #4、#25，不用在子节点重复选；#35 会写入 `output/P1_Assets/<项目>/project_style.json`\n- 特殊角色：Q版/二次元用角色资产卡（内置比例守卫）；怪兽/机甲/兽人用 #4 的「生物/怪兽/机甲设定」→ 自动版式4；白衣/浅色可切 #6 的 `subject_detect` 高精度轮廓。\n"
+      ],
+      "widgets_values_named": {
+        "text": "## ★ 剧组总控：#35 P1_ProjectConfig\n\n**换剧 / 换项目名 / 换画风：只改 #35 P1_ProjectConfig 这一处**（project_name / style_preset / custom_style_anchor），人物线与场景线共用。\n\n### 模型加载\n- #1 UNETLoader / #2 CLIPLoader（type 与模型匹配）/ #3 VAELoader 是两条分支共用的唯一一组加载器。\n- 默认 Qwen-Image 2.1 Turbo 三件套（#1 turbo UNET、#2 type=qwen_image、#3 对应 VAE）。\n- 切换模型时，务必同步检查 #1/#2/#3 与 #5.ref_mode、#27.pano_model：\n  - Qwen Turbo：#5/#27 选 qwen_image_2_1_turbo，8 步\n  - Qwen Base：#5/#27 选 qwen_image_2_1，40 步\n  - H3-Image：#5/#27 选 h3_image，6 步，且 #2 CLIPLoader 的 type 改为 minimax，三件套换成 H3 对应权重\n\n### 工作流结构（真实画布编号）\n- 角色/表情/道具/生物线：#31（人物/道具/生物主参考，必接）与 #29（服装参考，默认 Ctrl+B 旁路）→ #4 P1_AssetPromptHub → #5 P1_AssetGenerator → #6 P1_CharacterCardComposer → #7 PreviewImage\n- 360° 场景线：#13（主参考，必接）与 #14/#15/#16（参考 2–4，默认 Ctrl+B 旁路）→ #25 P1_360ScenePromptHub → #27 P1_360SceneGenerator → #32 P1_ScenePanoramaSlicer → #33 PreviewImage\n\n### 单分支开关（推荐静音输出节点，Ctrl+M 一次剪掉整条上游）\n- 只生角色/表情/道具：选中场景输出 #33 按 **Ctrl+M** 静音\n- 只生 360° 场景：选中角色输出 #7 按 **Ctrl+M** 静音\n- 两条全开：一次 Run，项目名与画风自动同步\n- 可选参考图 #29、#14、#15、#16 默认已旁路（Ctrl+B 可启用）；主参考 #31、#13 需要上传图片\n- 画风由 #35 直连 #4、#25，不用在子节点重复选；#35 会写入 `output/P1_Assets/<项目>/project_style.json`\n- 特殊角色：Q版/二次元用角色资产卡（内置比例守卫）；怪兽/机甲/兽人用 #4 的「生物/怪兽/机甲设定」→ 自动版式4；白衣/浅色可切 #6 的 `subject_detect` 高精度轮廓。\n"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      25,
+      0,
+      27,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      25,
+      3,
+      32,
+      17,
+      "STRING"
+    ],
+    [
+      3,
+      25,
+      4,
+      32,
+      18,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      0,
+      27,
+      8,
+      "MODEL"
+    ],
+    [
+      5,
+      1,
+      0,
+      32,
+      9,
+      "MODEL"
+    ],
+    [
+      6,
+      2,
+      0,
+      27,
+      9,
+      "CLIP"
+    ],
+    [
+      7,
+      2,
+      0,
+      32,
+      10,
+      "CLIP"
+    ],
+    [
+      8,
+      3,
+      0,
+      27,
+      10,
+      "VAE"
+    ],
+    [
+      9,
+      3,
+      0,
+      32,
+      11,
+      "VAE"
+    ],
+    [
+      10,
+      13,
+      0,
+      27,
+      11,
+      "IMAGE"
+    ],
+    [
+      11,
+      14,
+      0,
+      27,
+      12,
+      "IMAGE"
+    ],
+    [
+      12,
+      15,
+      0,
+      27,
+      13,
+      "IMAGE"
+    ],
+    [
+      13,
+      16,
+      0,
+      27,
+      14,
+      "IMAGE"
+    ],
+    [
+      14,
+      27,
+      0,
+      32,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      4,
+      0,
+      5,
+      3,
+      "STRING"
+    ],
+    [
+      24,
+      4,
+      1,
+      5,
+      4,
+      "STRING"
+    ],
+    [
+      25,
+      31,
+      0,
+      5,
+      20,
+      "IMAGE"
+    ],
+    [
+      26,
+      29,
+      0,
+      5,
+      21,
+      "IMAGE"
+    ],
+    [
+      29,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      5,
+      1,
+      6,
+      1,
+      "IMAGE"
+    ],
+    [
+      31,
+      5,
+      2,
+      6,
+      2,
+      "IMAGE"
+    ],
+    [
+      32,
+      5,
+      3,
+      6,
+      3,
+      "IMAGE"
+    ],
+    [
+      33,
+      5,
+      4,
+      6,
+      4,
+      "IMAGE"
+    ],
+    [
+      34,
+      4,
+      3,
+      6,
+      12,
+      "STRING"
+    ],
+    [
+      37,
+      1,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      38,
+      2,
+      0,
+      5,
+      1,
+      "CLIP"
+    ],
+    [
+      39,
+      3,
+      0,
+      5,
+      2,
+      "VAE"
+    ],
+    [
+      40,
+      35,
+      0,
+      4,
+      9,
+      "STRING"
+    ],
+    [
+      41,
+      35,
+      0,
+      25,
+      6,
+      "STRING"
+    ],
+    [
+      42,
+      35,
+      2,
+      4,
+      2,
+      "COMBO"
+    ],
+    [
+      43,
+      35,
+      2,
+      25,
+      2,
+      "COMBO"
+    ],
+    [
+      44,
+      5,
+      5,
+      6,
+      19,
+      "STRING"
+    ],
+    [
+      45,
+      32,
+      4,
+      33,
+      0,
+      "IMAGE"
+    ],
+    [
+      47,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 模型加载器",
+      "bounding": [
+        -811.8130715050235,
+        -2090.6290095694144,
+        662.7615751808084,
+        540
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 外部参考图 1–4",
+      "bounding": [
+        -11.514366923536642,
+        -312.46617079888944,
+        722.9424219657119,
+        912.7188006007755
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ P1  360 取景",
+      "bounding": [
+        754.4609004003407,
+        -313.3844444444358,
+        1879.6623429086062,
+        1216.1111111111113
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 预览 & 提示（scene_card / view_3 180°反打 / generation_info / h3_ref_prompt / manifest_json）",
+      "bounding": [
+        2651.419238248709,
+        -313.3844444444358,
+        874.9939663492369,
+        1216.1111111111113
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 11,
+      "title": "角色/道具/表情",
+      "bounding": [
+        -85.9752673238772,
+        -2090.6290095694144,
+        2992.5810855056975,
+        1443.2397777777614
+      ],
+      "color": "#a1309b",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "②角色卡/表情卡/道具卡",
+      "bounding": [
+        677.6656762064001,
+        -1832.4005472814022,
+        1463.4674316417372,
+        1019.201575046964
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "③ 结果预览",
+      "bounding": [
+        2200.110971936505,
+        -1826.0338816334083,
+        533.5471863886437,
+        1006.3647153472589
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "人物/道具-参考",
+      "bounding": [
+        -67.86845288432386,
+        -1826.0338816334083,
+        325.03827413771677,
+        422.86240533436853
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "★ 剧组总控：换剧 / 换画风",
+      "bounding": [
+        -811.8130715050235,
+        -1461.8326621134647,
+        662.7615751808084,
+        971.334902885066
+      ],
+      "color": "#b58b00",
+      "flags": {}
+    },
+    {
+      "id": 15,
+      "title": "场景图生成",
+      "bounding": [
+        -85.9752673238772,
+        -576.9449788557272,
+        4255.608758800688,
+        1590.0392283777453
+      ],
+      "color": "#a1309b",
+      "flags": {}
+    },
+    {
+      "id": 16,
+      "title": "服装参考",
+      "bounding": [
+        291.1390431266089,
+        -1826.0338816334083,
+        325.03827413771677,
+        422.86240533436853
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.2540132685242004,
+      "offset": [
+        2095.4894963798624,
+        2872.762058965347
+      ]
+    },
+    "frontendVersion": "1.62.3",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "linkPresentation": {
+      "4": {
+        "hidden": true
+      },
+      "5": {
+        "hidden": true
+      },
+      "6": {
+        "hidden": true
+      },
+      "7": {
+        "hidden": true
+      },
+      "8": {
+        "hidden": true
+      },
+      "9": {
+        "hidden": true
+      },
+      "25": {
+        "hidden": true
+      },
+      "26": {
+        "hidden": true
+      },
+      "37": {
+        "hidden": true
+      },
+      "38": {
+        "hidden": true
+      },
+      "39": {
+        "hidden": true
+      },
+      "40": {
+        "hidden": true
+      },
+      "41": {
+        "hidden": true
+      },
+      "42": {
+        "hidden": true
+      },
+      "43": {
+        "hidden": true
+      }
+    }
+  },
+  "extensions": {
+    "seed_widgets": {}
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}

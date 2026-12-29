@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.safetensors
+*.onnx
+*.pt
+*.ckpt
+.DS_Store
+Thumbs.db
+output/
+_cache/
