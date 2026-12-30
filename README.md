@@ -1,7 +1,7 @@
 # ComfyUI-P1-Ref2VAssets（V1.0）— AI 短剧/漫剧全套资产生成工作流与自研节点包
 
 > 作者：**P1_时光**
-> GitHub：https://github.com/P1-ShiGuang ｜ B站：https://space.bilibili.com/390105580 （视频链接位：https://www.bilibili.com/video/）｜ YouTube：https://www.youtube.com/@P1_ShiGuang
+> GitHub：https://github.com/P1-ShiGuang ｜ B站：https://space.bilibili.com/390105580 ｜ 配套视频：https://www.bilibili.com/video/BV1G62yz2EaK/ ｜ YouTube：https://www.youtube.com/@P1_ShiGuang
 
 ![角色设定卡：写实女孩双大脸电影卡](assets/01_character_card.jpg)
 *01 角色设定卡（版式4：正脸+90°侧脸+三视图全身，双大脸电影卡）*
