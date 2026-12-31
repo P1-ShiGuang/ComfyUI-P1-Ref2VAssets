@@ -14,9 +14,10 @@
   - h3_image             : MiniMax H3-Image int8，无 LoRA；6 步 / CFG 1.0 / euler / simple。
   Qwen 两个模型共用同一套 Qwen 加载器组（model/clip/vae）和生成链；pano_model 只决定
   参数档位（auto_model_params=True 时自动 40/8/6 步）与 generation_info 记录。
-  Qwen 模式：seed 阶段 1280×720 普通 TextEncodeQwenImage21；全景阶段 EquirectPerStepRoll
-  + EquirectCircularVAE 解码后恢复 VAE。H3 模式：MiniMaxH3ImageConditioning 直接出
-  conditioning + 5D 24ch latent + ConditioningZeroOut 负向；VAE 解码后合并 5D 到 4D。
+  Qwen 模式：seed 阶段 1280×720 普通 TextEncodeQwenImage21；全景阶段走插件内置
+  equirect_builtin 的每步水平 roll + 循环接缝 VAE 解码（解码后恢复 VAE 原始状态）。
+  H3 模式：MiniMaxH3ImageConditioning 直接出 conditioning + 5D 24ch latent +
+  ConditioningZeroOut 负向；内置双旋转接缝 VAE 解码后合并 5D 到 4D。
 
 模型加载器（统一单接口，与资产引擎 #5 相同）：
   - `model / clip / vae` 三个输入不分模型；Qwen 与 H3-Image 都接这一套。
@@ -92,10 +93,15 @@ except ImportError:  # 离线脚本按文件加载
     )
 
 
+try:
+    from . import equirect_builtin as eq_builtin
+except Exception:  # 离线脚本按文件加载
+    import equirect_builtin as eq_builtin
+
 # 兼容旧测试/脚本的别名
 TARGET_WIDTH = PANO_WIDTH
 TARGET_HEIGHT = PANO_HEIGHT
-H3_VAE_BLEND_COLUMNS = 1  # EquirectMiniMaxH3VAEDecode：实测 blend=1 接缝最自然
+H3_VAE_BLEND_COLUMNS = 1  # 内置 H3 双旋转解码：实测 blend=1 接缝最自然
 # Qwen 全景 tiled VAE 解码参数（像素单位；decode_tiled 内部按 VAE 压缩比换算成 latent tile）
 TILED_VAE_PAD_LATENT = 8
 TILED_VAE_TILE_PIXELS = 512
@@ -141,16 +147,6 @@ def _run_core_node(node_id, **kwargs):
     except AttributeError:
         inst = cls()
         return getattr(inst, getattr(inst, "FUNCTION", "execute"))(**kwargs)
-
-
-def _require_seamless_node(node_id):
-    cls = _node_mapping().get(node_id)
-    if cls is None:
-        raise RuntimeError(
-            f"P1_360SceneGenerator 需要 ComfyUI-Seamless-Equirectangular 提供的节点 {node_id!r}；"
-            "请确认 custom_nodes/ComfyUI-Seamless-Equirectangular 已安装并重启 ComfyUI。"
-        )
-    return cls
 
 
 def _run_qwen_encode(clip, vae, prompt_text, images):
@@ -202,33 +198,6 @@ def _h3_condition(clip, vae, prompt_text, width, height, refs=None):
     except Exception:
         neg = pos
     return pos, neg, lat_t
-
-
-def _find_unpatch_vae_fn(circular_cls):
-    """找到 EquirectCircularVAE 同包的 unpatch_vae_circular（恢复被就地补丁的 VAE）。"""
-    mod_name = getattr(circular_cls, "__module__", "") or ""
-    candidates = []
-    if "." in mod_name:
-        candidates.append(mod_name.rsplit(".", 1)[0] + ".circular_conv")
-    candidates.append(mod_name)
-    for cand in candidates:
-        if not cand:
-            continue
-        try:
-            mod = importlib.import_module(cand)
-        except Exception:
-            continue
-        fn = getattr(mod, "unpatch_vae_circular", None)
-        if callable(fn):
-            return fn
-    for m in list(__import__("sys").modules.values()):
-        fn = getattr(m, "unpatch_vae_circular", None)
-        if callable(fn):
-            return fn
-    raise RuntimeError(
-        "P1_360SceneGenerator: 找不到 EquirectCircularVAE 的 unpatch_vae_circular，"
-        "无法在解码后恢复 VAE 状态；请更新 ComfyUI-Seamless-Equirectangular。"
-    )
 
 
 def _empty_latent(width, height, model=None):
@@ -463,9 +432,8 @@ def _qwen_pano_image(model, clip, vae, prompt_text, refs, seed, p,
     enc = _run_qwen_encode(clip, vae, prompt_text, images)
     positive, negative = enc[0], enc[1]
 
-    # EquirectPerStepRoll：每步随机横向滚动，修补左右接缝
-    roll_cls = _require_seamless_node("EquirectPerStepRoll")
-    rolled_model = roll_cls().patch(
+    # 内置 per-step 水平滚动（纯 PyTorch，无外部插件依赖）
+    rolled_model = eq_builtin.BuiltinPerStepRoll().patch(
         model,
         enabled=True,
         mode=ROLL_MODE,
@@ -484,12 +452,12 @@ def _qwen_pano_image(model, clip, vae, prompt_text, refs, seed, p,
         pass
     _soft_empty_cache()
 
-    # EquirectCircularVAE decoder 补丁 + VAE 解码；必须恢复 VAE 原始状态
-    circular_cls = _require_seamless_node("EquirectCircularVAE")
-    unpatch_fn = _find_unpatch_vae_fn(circular_cls)
+    # 内置循环接缝 VAE decoder 补丁 + 解码；无论成功失败都恢复 VAE 原始状态
     patched = False
     try:
-        circular_cls().patch(vae, patch_encoder=False, patch_decoder=True, enabled=True)
+        eq_builtin.BuiltinCircularVAE().patch(
+            vae, patch_encoder=False, patch_decoder=True, enabled=True
+        )
         patched = True
         return _decode_qwen_pano(
             vae,
@@ -500,7 +468,7 @@ def _qwen_pano_image(model, clip, vae, prompt_text, refs, seed, p,
         )
     finally:
         if patched:
-            unpatch_fn(vae.first_stage_model)
+            eq_builtin.unpatch_vae_circular(vae)
 
 
 def _h3_pano_image(model, clip, vae, prompt_text, refs, seed, p,
@@ -512,11 +480,10 @@ def _h3_pano_image(model, clip, vae, prompt_text, refs, seed, p,
     # 采样完成后先释放条件/文本 latent，再走 H3 双旋转解码
     del positive, negative, lat_t
     _soft_empty_cache()
-    # H3 专用接缝保护：EquirectMiniMaxH3VAEDecode 双旋转解码（H3 是 tiled ViT VAE，
-    # 不能套 Qwen 的 EquirectCircularVAE；EquirectMiniMaxH3RoPE 需要 H3 视频/音频双流，
-    # 在 H3-Image 上会 IndexError，已实测排除）。实测接缝 12.66 → 7.51。
-    h3_decode_cls = _require_seamless_node("EquirectMiniMaxH3VAEDecode")
-    out = h3_decode_cls().decode(samples=samples, vae=vae, blend_columns=H3_VAE_BLEND_COLUMNS)[0]
+    # 内置 H3 专用接缝保护：双旋转（0°/180°）接缝区羽化融合解码
+    out = eq_builtin.BuiltinH3VAEDecode().decode(
+        samples=samples, vae=vae, blend_columns=H3_VAE_BLEND_COLUMNS
+    )[0]
     return _image_from_tensor(out, "H3 panorama VAE").detach().cpu()
 
 
@@ -748,6 +715,9 @@ class P1_360SceneGenerator:
                 "h3_blend_columns": H3_VAE_BLEND_COLUMNS if pano_model == PANO_MODEL_H3 else None,
                 "tiled_vae_decode": bool(tiled_vae_decode and pano_model in QWEN_PANO_MODELS),
                 "vae_restored_after_decode": True,
+                "implementation": "pure pytorch",
+                "implementation_type": "builtin",
+                "builtin_module": "equirect_builtin.py",
             },
         }
         print(

@@ -260,14 +260,13 @@ def _project_equirect_view(panorama_nchw, out_w, out_h, yaw_deg, pitch_deg, hfov
 # CircularVAE 污染检测 + 可选低降噪精修
 # ---------------------------------------------------------------------------
 def _circular_vae_patch_count(vae):
-    """检测 VAE 是否被 EquirectCircularVAE 等打了 circular padding 补丁。
+    """检测 VAE 是否被 circular padding 补丁（内置或第三方）修改过。
 
-    兼容三种特征：
-      1) 插件标记 _equirect_circular_patched / _equirect_circular_empty_output_patched
+    兼容特征：
+      1) 内置标记 _p1_circular_patch_state / 旧补丁标记 _equirect_*_patched
       2) forward 被替换为 circular_forward / circular_empty_output
       3) 原生 Conv padding_mode == 'circular'
-    （注意：ComfyUI-Seamless-Equirectangular 补丁后会把 padding_mode 改成 zeros，
-      只查 padding_mode==circular 会漏报。）
+    （注意：补丁后 padding_mode 可能被改成 zeros，只查 padding_mode 会漏报。）
     """
     if vae is None:
         return 0
@@ -279,6 +278,9 @@ def _circular_vae_patch_count(vae):
         return 0
     for m in modules:
         try:
+            if getattr(m, "_p1_circular_patch_state", None) is not None:
+                hits += 1
+                continue
             if getattr(m, "_equirect_circular_patched", False) or getattr(
                 m, "_equirect_circular_empty_output_patched", False
             ):
@@ -306,7 +308,7 @@ def _refine_views(views, model, clip, vae, ref_mode, refine_prompt, refine_steps
     n_circ = _circular_vae_patch_count(vae)
     if n_circ > 0:
         warnings.append(
-            f"检测到 vae 已被 circular padding 补丁修改（命中 {n_circ} 层，EquirectCircularVAE 等）；"
+            f"检测到 vae 已被 circular padding 补丁修改（命中 {n_circ} 层）；"
             "精修区请接独立的未打补丁 VAELoader（工作流 2 已单独放一个），已跳过精修，输出纯数学切片"
         )
         return views, False, "skipped_circular_vae", n_circ

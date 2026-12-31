@@ -1,4 +1,4 @@
-# ComfyUI-P1-Ref2VAssets（V1.0）— AI 短剧/漫剧全套资产生成工作流与自研节点包
+# ComfyUI-P1-Ref2VAssets（V1.0.1）— AI 短剧/漫剧全套资产生成工作流与自研节点包
 
 > 作者：**P1_时光**
 > GitHub：https://github.com/P1-ShiGuang ｜ B站：https://space.bilibili.com/390105580 ｜ 配套视频：https://www.bilibili.com/video/BV1G62yz2EaK/ ｜ YouTube：https://www.youtube.com/@P1_ShiGuang
@@ -24,11 +24,12 @@
 ## 核心亮点
 
 - **7 个自研节点，零第三方插件依赖**：只用 ComfyUI 内置环境 + 本节点包，不装额外自定义节点包也能跑通。
+- **360° 接缝处理内置纯 PyTorch**：每步水平 roll、循环 padding VAE 解码、H3 双旋转融合全部内置在 `equirect_builtin.py`，不需要安装 `ComfyUI-Seamless-Equirectangular` 等任何第三方 360 插件。
 - **全品类通吃**：写实 / 2D 漫剧 / Q 版 / 生物怪兽机甲 / 道具 / 室内外 360° 场景。
 - **7 版式资产卡**：5 种商业角色版式 + 表情设定卡 + 道具四视图；支持双图换装、文字换装、参考图锁人锁衣。
 - **跟随参考图画风（锁原图风格）**：新增画风预设，2D 保持 2D、3D 保持 3D，不再用摄影棚词污染原图画风。
 - **Flex 弹性列宽 + 可选高精度轮廓**：宽袖汉服、礼服、披风不缩水、不裁切；白衣/浅色/阴影场景可选 **BiRefNet-Lite-512** 纯 CPU 高精度抠图（按需下载，不占显存）。
-- **360° 工作流一站式**：文字或参考图生成 360° 全景母版 → 4 机位切片 → 2×2 场景卡；内置 **360° 交互式取景器**（WebGL）方便取景与检查。
+- **360° 工作流一站式**：文字或参考图生成 360° 全景母版 → 4 机位切片 → 2×2 场景卡；全景接缝处理为插件内置纯 PyTorch 实现，零外部 360 插件；内置 **360° 交互式取景器**（WebGL）方便取景与检查。
 - **工程化细节**：磁盘缓存（换版式/重排卡不重复生图）、软清显存、1K / 2K / 4K 统一输出、文本/网格/水印清理、白底融合防染坏。
 - **多模型兼容**：默认 Qwen-Image 2.1 Turbo；同时兼容原版 Qwen-Image 与 H3-Image（在节点模型下拉切换）。
 
@@ -89,9 +90,9 @@ MIT License，详见 [LICENSE](LICENSE)。
 
 ## English Overview
 
-**ComfyUI-P1-Ref2VAssets (V1.0)** is an all-in-one asset generation workflow and custom-node pack for AI short dramas / comic dramas. It ships **7 self-contained custom nodes** with zero third-party node dependencies and covers realistic / 2D anime / chibi / creature-mecha / prop / indoor and outdoor 360° scenes.
+**ComfyUI-P1-Ref2VAssets (V1.0.1)** is an all-in-one asset generation workflow and custom-node pack for AI short dramas / comic dramas. It ships **7 self-contained custom nodes** with zero third-party node dependencies and covers realistic / 2D anime / chibi / creature-mecha / prop / indoor and outdoor 360° scenes.
 
-Highlights: 7 commercial card layouts (5 character layouts + expression sheet + prop four-view), outfit swap with two reference images or text, reference style lock, flexible equal-height column packing for wide costumes, optional CPU-only BiRefNet-Lite-512 matting, equirectangular 360° panorama generation and 4-camera slicing with an interactive WebGL viewer, disk cache, automatic VRAM cache cleanup, and unified 1K / 2K / 4K output.
+Highlights: 7 commercial card layouts (5 character layouts + expression sheet + prop four-view), outfit swap with two reference images or text, reference style lock, flexible equal-height column packing for wide costumes, optional CPU-only BiRefNet-Lite-512 matting, equirectangular 360° panorama generation and 4-camera slicing with an interactive WebGL viewer, disk cache, automatic VRAM cache cleanup, and unified 1K / 2K / 4K output. Equirectangular 360° seam handling (per-step horizontal roll, circular-W VAE decoding and H3 dual-rotation blending) is implemented in pure PyTorch inside `equirect_builtin.py`; no third-party equirectangular plugin is required.
 
 ### Quick Start
 

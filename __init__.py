@@ -10,6 +10,8 @@ from .scene_hub import P1_360ScenePromptHub
 from .scene_slicer import P1_ScenePanoramaSlicer
 from .scene_generator import P1_360SceneGenerator
 
+__version__ = "1.0.1"
+
 NODE_CLASS_MAPPINGS = {
     "P1_ProjectConfig": P1_ProjectConfig,
     "P1_AssetPromptHub": P1_AssetPromptHub,

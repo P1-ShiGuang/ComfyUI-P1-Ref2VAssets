@@ -3,3 +3,5 @@
 # 仅当使用「高精度轮廓 (BiRefNet-Lite)」选项时需要 onnxruntime（纯 CPU 推理，不占显存）。
 # 取消下面一行的注释后执行 pip install -r requirements.txt，或单独 pip install onnxruntime：
 # onnxruntime>=1.17
+# 360° 全景接缝处理已内置 equirect_builtin.py（纯 PyTorch），无需安装 ComfyUI-Seamless-Equirectangular 等第三方 360 插件。
+# 360° equirect seam handling is built into equirect_builtin.py in pure PyTorch; no third-party 360/equirect plugin is required.
